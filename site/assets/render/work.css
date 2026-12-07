@@ -58,7 +58,7 @@
   font-size: 0.8125rem;
   font-weight: 600;
 }
-.demo span::before {
+.demo[data-description] span::before {
   content: "";
   border-block: 5px solid transparent;
   border-left: 8px solid var(--accent);
@@ -74,7 +74,7 @@
   .demo span { right: 10px; bottom: 10px; padding: 6px 10px; }
 }
 
-/* Keep the original recording proportions, including the portrait Clips demo. */
+/* Keep each recording’s original proportions inside the available space. */
 html:has(dialog[open]) { overflow: hidden; }
 dialog {
   margin: auto;

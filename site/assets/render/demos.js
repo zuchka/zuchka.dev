@@ -2,7 +2,7 @@ const player = document.querySelector('dialog');
 const video = player.querySelector('video');
 
 // A plain link still opens the MP4 in another tab or without JavaScript.
-for (const link of document.querySelectorAll('.demo')) {
+for (const link of document.querySelectorAll('.demo[data-description]')) {
   link.addEventListener('click', event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (!player.showModal) return;

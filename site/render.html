@@ -6,7 +6,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Selected work for Render — Matt Abrams</title>
-  <meta name="description" content="Three projects I built and wrote about, from Railway’s template payouts to browser diagnostics at Builder.io and a local debugger for AI tool calls." />
+  <meta name="description" content="Matt Abrams on building Railway’s template payouts, browser diagnostics for Builder.io, Tell-Tail, and the infrastructure behind Grafana Play." />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="color-scheme" content="only light" />
   <link rel="stylesheet" href="/styles.css" />
@@ -94,6 +94,26 @@
           <div class="actions">
             <a class="text-link" href="https://tell-tail.dev/">Try Tell-Tail <span aria-hidden="true">→</span></a>
             <a href="https://github.com/zuchka/tell-tail">View source</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="sample" id="grafana" aria-labelledby="play">
+        <header>
+          <p class="byline">Grafana Labs <span><time datetime="2021">2021</time>–<time datetime="2023">2023</time></span></p>
+          <h2 id="play">Grafana Play</h2>
+        </header>
+        <a class="demo" href="https://play.grafana.org/" aria-label="Open sandbox in Grafana Play">
+          <img src="/assets/render/grafana-play.webp" alt="" width="1200" height="628" loading="lazy" />
+          <span>Open sandbox ↗</span>
+        </a>
+        <div>
+          <p>Sometimes the best answer to a question on the Grafana forum was a link to a working dashboard. With Grafana Play, anyone could take it apart without creating an account or setting up a database.</p>
+          <p>I moved Play to a dedicated Kubernetes cluster and loaded 20+ data sources, including PostgreSQL, with sample data. I wrote the Terraform and shell scripts to rebuild the whole environment in about 15 minutes.</p>
+          <p>Our engineers used Play to reproduce bugs, and the sales team used it for demos. For developers just getting started, I also wrote the original Grafana Fundamentals tutorial.</p>
+          <div class="actions">
+            <a class="text-link" href="https://play.grafana.org/">Explore Grafana Play <span aria-hidden="true">→</span></a>
+            <a href="https://grafana.com/tutorials/grafana-fundamentals/">Grafana Fundamentals</a>
           </div>
         </div>
       </article>
