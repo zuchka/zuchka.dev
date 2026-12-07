@@ -27,7 +27,7 @@
   font-size: 0.875rem;
   font-weight: 600;
 }
-.byline time { color: var(--fg-muted); font-size: 0.8125rem; font-weight: 400; }
+.byline > :last-child { color: var(--fg-muted); font-size: 0.8125rem; font-weight: 400; }
 .sample h2 { font-size: clamp(1.875rem, 3.2vw, 2.625rem); }
 .sample .actions { margin-top: 24px; }
 
