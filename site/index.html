@@ -52,8 +52,11 @@
                         <p class="overline">Building now</p>
                         <h2 id="featured-title">Tell-Tail</h2>
                         <p>Codex says my script finished. Did the tests pass? I built Tell-Tail so I can see the command, its exit code, and any errors alongside my original request.</p>
-                        <pre><code>brew install ding-labs/tap/tell-tail
-tell-tail ai --demo --open</code></pre>
+                        <div class="command-block">
+                            <div class="command-header">Install and try the demo</div>
+                            <pre><code><span class="cmd">curl -fsSL</span> <span class="pipeline"><span>https://tell-tail.dev/install.sh</span> <span>| bash</span></span>
+<span class="cmd">~/.local/bin/tell-tail</span> <span>ai --demo --open</span></code></pre>
+                        </div>
                         <div class="actions">
                             <a class="text-link" href="/projects/tell-tail.html">Project notes <span aria-hidden="true">→</span></a>
                             <a href="https://tell-tail.dev/">Try Tell-Tail</a>
