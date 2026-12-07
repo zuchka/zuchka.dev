@@ -16,6 +16,7 @@
   padding-block: clamp(36px, 4vw, 60px);
 }
 .sample p { text-wrap: pretty; }
+.sample p a { color: var(--violet); }
 .sample header { align-self: end; }
 .byline {
   display: flex;
