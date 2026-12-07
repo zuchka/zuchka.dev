@@ -12,6 +12,7 @@
         />
         <meta name="color-scheme" content="only light" />
         <link rel="stylesheet" href="/styles.css" />
+        <script src="/copy-command.js" defer></script>
         <script src="/npm-downloads.js" defer></script>
         <link
             rel="alternate"
@@ -53,7 +54,10 @@
                         <h2 id="featured-title">Tell-Tail</h2>
                         <p>Codex says my script finished. Did the tests pass? I built Tell-Tail so I can see the command, its exit code, and any errors alongside my original request.</p>
                         <div class="command-block">
-                            <div class="command-header">Install and try the demo</div>
+                            <div class="command-header">
+                                <span id="install-label">Install and try the demo</span>
+                                <button type="button" aria-describedby="install-label" aria-live="polite" hidden>Copy</button>
+                            </div>
                             <pre><code><span class="cmd">curl -fsSL</span> <span class="pipeline"><span>https://tell-tail.dev/install.sh</span> <span>| bash</span></span>
 <span class="cmd">~/.local/bin/tell-tail</span> <span>ai --demo --open</span></code></pre>
                         </div>

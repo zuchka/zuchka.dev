@@ -393,6 +393,18 @@ pre .key, pre .cmd { color: var(--violet); font-weight: 600; }
   font-size: 0.8125rem;
   font-weight: 600;
 }
+.command-header button {
+  flex: none;
+  min-width: 4.5rem;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--violet);
+  font: inherit;
+  cursor: pointer;
+}
+.command-header button:hover { border-color: currentColor; }
 .command-block pre {
   margin: 0;
   padding: 0;

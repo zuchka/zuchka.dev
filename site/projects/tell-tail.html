@@ -9,6 +9,7 @@
   <meta name="description" content="Trace failed commands back to a Codex chat, diagnose slow MCP servers, and monitor application logs with Tell-Tail, Matt Abrams’ open-source Rust tool." />
   <meta name="color-scheme" content="only light" />
   <link rel="stylesheet" href="/styles.css" />
+  <script src="/copy-command.js" defer></script>
   <link rel="alternate" type="application/rss+xml" title="zuchka.dev — writing" href="/rss.xml" />
 </head>
 <body>
@@ -43,7 +44,10 @@
         <h2>Try the AI Activity demo</h2>
         <p>These commands install Tell-Tail and open a dashboard with sample data. Pick a tool call to see how long it took and whether it succeeded.</p>
         <div class="command-block">
-          <div class="command-header">Install and try the demo</div>
+          <div class="command-header">
+            <span id="install-label">Install and try the demo</span>
+            <button type="button" aria-describedby="install-label" aria-live="polite" hidden>Copy</button>
+          </div>
           <pre><code><span class="cmd">curl -fsSL</span> <span class="pipeline"><span>https://tell-tail.dev/install.sh</span> <span>| bash</span></span>
 <span class="cmd">~/.local/bin/tell-tail</span> <span>ai --demo --open</span></code></pre>
         </div>
@@ -65,7 +69,10 @@
         <h2>Follow an application log</h2>
         <p>Replace <code>app.log</code> with the file your application writes to. The Logs workspace shows how fast lines are coming in, which ones Tell-Tail couldn’t parse, and the latest errors.</p>
         <div class="command-block">
-          <div class="command-header">Follow a log file</div>
+          <div class="command-header">
+            <span id="log-label">Follow a log file</span>
+            <button type="button" aria-describedby="log-label" aria-live="polite" hidden>Copy</button>
+          </div>
           <pre><code><span class="cmd">~/.local/bin/tell-tail</span> app.log <span>--output web --open</span></code></pre>
         </div>
         <p>You can also follow a running process or system logs and <a href="https://tell-tail.dev/docs/usage/">set up alerts</a> when errors spike and when they settle down.</p>
