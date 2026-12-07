@@ -39,7 +39,8 @@
           <p class="byline">Railway <time datetime="2024-07">July 2024</time></p>
           <h2 id="payouts">Git push &amp;&amp; get paid</h2>
         </header>
-        <a class="demo" href="/assets/render/railway.mp4" aria-label="Watch the Railway cash withdrawal demo, 10 seconds">
+        <a class="demo" href="/assets/render/railway.mp4" aria-label="Watch demo of a Railway payout, 10 seconds"
+           data-description="A template author switches to cash, picks an account, and requests a $500 withdrawal.">
           <img src="/assets/render/railway.webp" alt="" width="1440" height="920" fetchpriority="high" />
           <span>Watch demo <time datetime="PT10S">0:10</time></span>
         </a>
@@ -59,7 +60,8 @@
           <p class="byline">Builder.io <time datetime="2026-09">September 2026</time></p>
           <h2 id="clips">Agent-Native Clips</h2>
         </header>
-        <a class="demo" href="/assets/render/clips.mp4" aria-label="Watch the Clips Debug tab demo, 15 seconds">
+        <a class="demo" href="/assets/render/clips.mp4" aria-label="Watch demo of the Clips Debug tab, 15 seconds"
+           data-description="Open a failed request in the Debug tab to see its timestamp, URL, and HTTP status.">
           <img src="/assets/render/clips.webp" alt="" width="1400" height="788" loading="lazy" />
           <span>Watch demo <time datetime="PT15S">0:15</time></span>
         </a>
@@ -79,7 +81,8 @@
           <p class="byline">Independent <time datetime="2026-12">December 2026</time></p>
           <h2 id="tracing">Tell-Tail</h2>
         </header>
-        <a class="demo" href="/assets/render/tell-tail.mp4" aria-label="Watch Tell-Tail trace two GitHub calls from Codex, 7 seconds">
+        <a class="demo" href="/assets/render/tell-tail.mp4" aria-label="Watch demo of Tell-Tail tracing Codex, 7 seconds"
+           data-description="Codex searched GitHub for issues in 609 ms and fetched one in 390 ms.">
           <img src="/assets/render/tell-tail.webp" alt="" width="1536" height="1024" loading="lazy" />
           <span>Watch demo <time datetime="PT7S">0:07</time></span>
         </a>
@@ -108,6 +111,15 @@
       </div>
     </footer>
   </div>
+  <dialog aria-labelledby="demo-title">
+    <header>
+      <h2 id="demo-title"></h2>
+      <form method="dialog"><button type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form>
+    </header>
+    <video controls playsinline aria-labelledby="demo-title" aria-describedby="demo-description"></video>
+    <p id="demo-description"></p>
+  </dialog>
   <script src="/theme.js"></script>
+  <script src="/assets/render/demos.js"></script>
 </body>
 </html>

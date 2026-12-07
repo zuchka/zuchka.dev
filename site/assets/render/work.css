@@ -72,3 +72,58 @@
   .demo { grid-area: auto; margin-bottom: 22px; }
   .demo span { right: 10px; bottom: 10px; padding: 6px 10px; }
 }
+
+/* Keep the original recording proportions, including the portrait Clips demo. */
+html:has(dialog[open]) { overflow: hidden; }
+dialog {
+  margin: auto;
+  min-width: min(20rem, 94vw);
+  max-width: min(70rem, 94vw);
+  max-height: 96dvh;
+  background: var(--bg-panel);
+  color: var(--fg);
+  border: 0;
+  border-radius: 12px;
+}
+dialog::backdrop { background: rgba(10, 16, 12, 0.78); }
+dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px 8px 18px;
+}
+dialog h2 { margin: 0; font-size: 1.125rem; }
+dialog button {
+  padding: 8px;
+  border: none;
+  background: transparent;
+  color: var(--violet);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+dialog button:hover { text-decoration: underline; }
+dialog video {
+  display: block;
+  max-width: 100%;
+  max-height: min(76dvh, 96dvh - 9.5rem);
+  margin-inline: auto;
+  background: #101512;
+}
+dialog p {
+  width: 0;
+  min-width: 100%;
+  margin: 0;
+  padding: 14px 18px;
+  color: var(--fg-muted);
+  font-size: 0.875rem;
+}
+
+/* Leave room for the native controls when a phone turns sideways. */
+@media (max-height: 500px) {
+  dialog video { max-height: calc(96dvh - 3.5rem); }
+  dialog p { position: absolute; min-width: 0; height: 1px; padding: 0; overflow: hidden; }
+}
