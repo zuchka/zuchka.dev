@@ -6,7 +6,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tell-Tail — zuchka.dev</title>
-  <meta name="description" content="Tell-Tail is Matt Abrams’ open-source tool for inspecting AI tool calls and application logs locally." />
+  <meta name="description" content="Trace failed commands back to a Codex chat, diagnose slow MCP servers, and monitor application logs with Tell-Tail, Matt Abrams’ open-source Rust tool." />
   <meta name="color-scheme" content="only light" />
   <link rel="stylesheet" href="/styles.css" />
   <link rel="alternate" type="application/rss+xml" title="zuchka.dev — writing" href="/rss.xml" />
@@ -35,22 +35,34 @@
       </nav>
       <section class="hero">
         <h1>Tell-Tail</h1>
-        <p class="tagline">See what your tools did.</p>
-        <p class="subtagline">Tell-Tail is the open-source Rust tool I build for inspecting tool calls and application logs on my own machine. I use its local dashboard to find a failed call and see which server handled it.</p>
+        <p class="tagline">What did my coding agent actually run?</p>
+        <p class="subtagline">I built Tell-Tail to answer that question on my own machine. It’s an open-source Rust tool that puts AI tool calls, MCP diagnostics, and application logs in one local dashboard. No account required.</p>
       </section>
 
       <section>
-        <h2>Try a tool-call trace</h2>
-        <p>The built-in demo opens the AI Activity timeline with sample events. Select a call to inspect its tool, duration, and outcome.</p>
-        <pre><code>brew install ding-labs/tap/tell-tail
-tell-tail ai --demo --open</code></pre>
-        <p>For a live session, the <a href="https://tell-tail.dev/docs/plugin-tracing/">tracing guide</a> explains how to capture tool results from Codex.</p>
+        <h2>Try the AI Activity demo</h2>
+        <p>These commands install Tell-Tail and open a dashboard with sample data. Pick a tool call to see how long it took and whether it succeeded.</p>
+        <pre><code>curl -fsSL https://tell-tail.dev/install.sh | bash
+~/.local/bin/tell-tail ai --demo --open</code></pre>
+        <p>The <a href="https://tell-tail.dev/install.sh">installer</a> supports macOS 14 or later on Apple Silicon and Linux on x64 or ARM64.</p>
+      </section>
+
+      <section>
+        <h2>Trace a failed command</h2>
+        <p>Say I ask Codex to run the tests. The script finishes, but a test inside it fails. I can open that turn in Tell-Tail and see my request, the command Codex ran, its exit code, and the relevant lines of error output.</p>
+        <p>On an Apple Silicon Mac, use the <a href="https://tell-tail.dev/docs/plugin-tracing/">Codex plugin guide</a> to enable persistent tracing and restart Codex once. Seeing commands and error output requires a separate opt-in to local call inspection.</p>
+      </section>
+
+      <section>
+        <h2>Find a slow MCP server</h2>
+        <p>In <a href="https://tell-tail.dev/docs/desktop-activity/#investigate-reliability">Tools &amp; MCP</a>, compare response times and failure rates by tool or server. Select a metric to see the calls behind it and check whether one slow request skewed the numbers.</p>
       </section>
 
       <section>
         <h2>Follow an application log</h2>
-        <p>Point Tell-Tail at a file your application is writing. The Logs workspace shows throughput, warnings, and recent errors as new lines arrive.</p>
-        <pre><code>tell-tail app.log --output web --open</code></pre>
+        <p>Replace <code>app.log</code> with the file your application writes to. The Logs workspace shows how fast lines are coming in, which ones Tell-Tail couldn’t parse, and the latest errors.</p>
+        <pre><code>~/.local/bin/tell-tail app.log --output web --open</code></pre>
+        <p>You can also follow a running process or system logs and <a href="https://tell-tail.dev/docs/usage/">set up alerts</a> when errors spike and when they settle down.</p>
         <div class="actions">
           <a class="button" href="https://tell-tail.dev/">Visit Tell-Tail</a>
           <a class="text-link" href="https://github.com/zuchka/tell-tail">View source <span aria-hidden="true">→</span></a>
