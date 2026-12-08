@@ -8,7 +8,7 @@
         <title>zuchka.dev — Matt Abrams</title>
         <meta
             name="description"
-            content="Matt Abrams, DX engineer and developer advocate. I build Tell-Tail, an open-source dashboard for tracing AI tool calls, debugging MCP servers, and following logs locally."
+            content="Matt Abrams, DX engineer and developer advocate. I build Tell-Tail, an open-source Rust monitor for AI coding agents, application logs, and MCP servers."
         />
         <meta name="color-scheme" content="only light" />
         <link rel="stylesheet" href="/styles.css" />
@@ -52,14 +52,14 @@
                         <img src="/projects/tell-tail-logo.svg" width="64" height="51" alt="" />
                         <p class="overline">Building now</p>
                         <h2 id="featured-title">Tell-Tail</h2>
-                        <p>Codex says my script finished. Did the tests pass? I built Tell-Tail so I can see the command, its exit code, and any errors alongside my original request.</p>
+                        <p>When I ask Codex to run the tests, I want to know if they passed. I built Tell-Tail to watch my AI agent’s tool calls alongside my app logs. Run it from your project directory.</p>
                         <div class="command-block">
                             <div class="command-header">
-                                <span id="install-label">Install and try the demo</span>
+                                <span id="install-label">Install and watch this project</span>
                                 <button type="button" aria-describedby="install-label" aria-live="polite" hidden>Copy</button>
                             </div>
                             <pre><code><span class="cmd">curl -fsSL</span> <span class="pipeline"><span>https://tell-tail.dev/install.sh</span> <span>| bash</span></span>
-<span class="cmd">~/.local/bin/tell-tail</span> <span>ai --demo --open</span></code></pre>
+<span class="cmd">~/.local/bin/tell-tail</span> <span>.</span></code></pre>
                         </div>
                         <div class="actions">
                             <a class="text-link" href="/projects/tell-tail.html">Project notes <span aria-hidden="true">→</span></a>
@@ -103,7 +103,7 @@
                     <div class="oss-list">
                         <div class="oss-row">
                             <a class="oss-name" href="/projects/tell-tail.html">Tell-Tail</a>
-                            <p class="oss-desc">Trace AI tool calls, spot slow MCP servers, and follow application logs in a local dashboard.</p>
+                            <p class="oss-desc">Watch AI tool calls, application logs, and MCP servers together in your terminal or browser.</p>
                             <span class="oss-meta">Rust<span class="sep">·</span><a href="https://tell-tail.dev/">site</a><span class="sep">·</span><a href="https://github.com/zuchka/tell-tail">source</a></span>
                         </div>
 
