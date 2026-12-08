@@ -69,6 +69,7 @@
       <section>
         <h2>Follow one file</h2>
         <p>Run <code>tell-tail app.log</code> with your own filename to watch new lines. To open the same file in a browser, use <code>tell-tail app.log --open</code>. A file or pipe works offline.</p>
+        <p>I wrote Tell-Tail in Rust. The Apple Silicon binary is 9.6 MB, including the browser UI. On an Apple M3, the terminal monitor handled a median of 21 million 200-byte text logs per second and 8.9 million mixed records per second. <a href="https://tell-tail.dev/docs/benchmarks/">See the benchmarks</a>.</p>
         <div class="actions">
           <a class="button" href="https://tell-tail.dev/">Visit Tell-Tail</a>
           <a class="text-link" href="https://github.com/zuchka/tell-tail">View source <span aria-hidden="true">→</span></a>
