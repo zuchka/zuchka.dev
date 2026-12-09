@@ -89,11 +89,13 @@
         </a>
         <div>
           <p>Codex says it checked GitHub. What did it actually look at?</p>
-          <p>I built Tell-Tail to see which tools my coding agent called for each request. In the demo, Codex searches for an issue and then fetches it. Tell-Tail shows both calls and how long each took.</p>
-          <p>I maintain the Rust CLI, browser monitor, Codex plugin, and docs. In v0.6, developers debugging an unreliable MCP server can click its failure rate and inspect the calls behind it.</p>
+          <p>I built Tell-Tail to see which tools my coding agent called for each request. In the v0.6 demo, Codex searches for an issue and then fetches it. Tell-Tail shows both calls and how long each took.</p>
+          <p>With v0.7, I wanted to make getting started as simple as tailing a log file. Run <code>tell-tail .</code> to discover supported coding agents and select project logs. You can watch both in the same terminal or browser and inspect a failed call without interrupting collection.</p>
+          <p>I maintain the Rust CLI, browser monitor, agent integrations, and docs. In <a href="https://github.com/zuchka/tell-tail/blob/63338483169125a2649662401573d2c3dd51c6ef/docs/validation/0.7.0-release/README.md">five paired synthetic Linux benchmark runs</a>, the terminal monitor processed a median of 6.89 million records per second, with just 2.81% less throughput than JSON output. All 147 browser tests passed.</p>
           <div class="actions">
             <a class="text-link" href="https://tell-tail.dev/">Try Tell-Tail <span aria-hidden="true">→</span></a>
             <a href="https://github.com/zuchka/tell-tail">View source</a>
+            <a href="https://github.com/zuchka/tell-tail/releases/tag/v0.7.0">Release notes</a>
           </div>
         </div>
       </article>
