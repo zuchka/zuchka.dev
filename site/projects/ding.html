@@ -6,9 +6,10 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ding — zuchka.dev</title>
-  <meta name="description" content="Ding watches APIs, local checks, and pushed JSON, keeps the evidence, and delivers durable alerts. Install the local runtime and Console with Homebrew." />
+  <meta name="description" content="Fail-closed Human-in-the-Loop approval gates and alerts for AI coding agents (MCP), CLI workflows, and GitHub Actions. Pause the agent, decide in your pocket." />
   <meta name="color-scheme" content="only light" />
   <link rel="stylesheet" href="/styles.css" />
+  <script src="/copy-command.js" defer></script>
   <link rel="alternate" type="application/rss+xml" title="zuchka.dev — writing" href="/rss.xml" />
 </head>
 <body>
@@ -36,60 +37,80 @@
       <section class="hero">
         <img class="ding-mark" src="/projects/ding-logo.svg" width="88" height="87" alt="" />
         <h1>Ding</h1>
-        <p class="tagline">Persistent watches. Durable alerts.</p>
-        <p class="subtagline">Watch an API, run a local check, or push JSON from your software. Ding remembers what it saw, explains why a condition fired, and keeps trying to deliver the alert.</p>
+        <p class="tagline">Pause the agent. Decide in your pocket.</p>
+        <p class="subtagline">Fail-closed Human-in-the-Loop approval gates and notifications for AI coding agents (MCP), CLI workflows, and GitHub Actions. Scrubs secrets locally, pings your iPhone or Slack, and resumes the caller with an exit code and signed receipt.</p>
       </section>
 
       <section>
         <h2>Status</h2>
         <div class="callout">
-          <strong>Ding is active again.</strong> The persistent watch runtime, local Console, and native macOS notifications are in the public <a href="https://github.com/ding-labs/ding/releases/tag/v0.15.2">v0.15.2 release</a>. Ding Cloud and the ChatGPT and Claude plugin packages are being qualified separately.
+          <strong>Ding 0.16.0 is a clean-slate TypeScript rebuild</strong> running on Cloudflare Workers and SQLite Durable Objects with zero local daemon. The self-contained CLI and stdio MCP server are published on npm as <a href="https://www.npmjs.com/package/ding-ing"><code>ding-ing</code></a>, and the rebuilt homepage is live at <a href="https://ding.ing/">ding.ing</a>.
         </div>
       </section>
 
       <section>
         <h2>Get started</h2>
         <p>
-          On macOS or Linux, install Ding with Homebrew. Setup guides you through background startup and opens the Console, where you can create a first watch and test an alert. Personal local use needs no account or model key.
+          Pair your iPhone (via iOS Web Push PWA) or browser, save a <code>0600</code> local token, and run a blocking gate with a scrubbed git diff. Requires Node 22+.
         </p>
-        <pre><code><span class="cmd">brew install</span> ding-labs/tap/ding
-<span class="cmd">ding setup</span>
-<span class="cmd">ding ui</span></code></pre>
+        <div class="command-block">
+          <div class="command-header">
+            <span id="cli-label">Pair and run a blocking gate</span>
+            <button type="button" aria-describedby="cli-label" aria-live="polite" hidden>Copy</button>
+          </div>
+          <pre><code><span class="cmd">npx ding-ing</span> init
+<span class="cmd">npx ding-ing</span> gate "Deploy 0.16.0 migration?" --diff --options Ship,Abort --timeout 10m</code></pre>
+        </div>
         <p>
-          Start with the <a href="https://docs.ding.ing/operate/local-setup/">local setup guide</a>, or browse the <a href="https://ding.ing/examples/">examples</a> before installing.
+          To let Antigravity, Codex, or Claude Code send notifications (<code>ding_notify</code>) or pause for human steering (<code>ding_gate</code>), add the stdio MCP server. It sends 15-second <code>notifications/progress</code> keepalives so hosts don’t time out while waiting.
         </p>
+        <div class="command-block">
+          <div class="command-header">
+            <span id="mcp-label">MCP server config</span>
+            <button type="button" aria-describedby="mcp-label" aria-live="polite" hidden>Copy</button>
+          </div>
+          <pre><code>{
+  "mcpServers": {
+    "ding": {
+      "command": "npx",
+      "args": ["-y", "ding-ing", "mcp", "--agent", "antigravity"]
+    }
+  }
+}</code></pre>
+        </div>
       </section>
 
       <section>
         <h2>What it does</h2>
         <ul class="features">
-          <li><strong>Observe</strong> — poll an HTTP endpoint, run an explicit local command, or accept authenticated JSON.</li>
-          <li><strong>Evaluate</strong> — use versioned YAML to detect repeated failures, changed values, missing data, or new provider events.</li>
-          <li><strong>Remember</strong> — keep incident state, event evidence, and pending deliveries in SQLite across restarts.</li>
-          <li><strong>Deliver</strong> — use the Console, desktop notifications, webhooks, Slack, or Discord, with durable retries for remote delivery.</li>
-          <li><strong>Investigate</strong> — inspect watches, events, and delivery attempts in the local Console or through the CLI and API. A local MCP adapter lets agents work with the same watch definitions.</li>
+          <li><strong>Request</strong> — open a notification or blocking gate from MCP, CLI, GitHub Actions, or raw <code>curl</code>, with a bounded diff or command output, 2–4 choices, and a deadline.</li>
+          <li><strong>Scrub</strong> — redact API keys, GitHub/AWS/Slack/Stripe/npm tokens, JWTs, PEM blocks, and URI passwords locally before upload and defensively at the edge, while keeping diffs readable.</li>
+          <li><strong>Decide</strong> — deliver in parallel to your iPhone (RFC 8291 Web Push PWA) and Slack (Block Kit buttons with signed interaction webhooks). Approval tokens live strictly in URL <code>#fragments</code> so link-preview bots never see diffs or mutate state; first tap wins atomically in SQLite.</li>
+          <li><strong>Resume</strong> — wake the waiting caller over a Hibernatable WebSocket with an optional steering reply, a workspace-signed HMAC-SHA256 receipt, and a deterministic exit code (<code>0</code> approved, <code>10</code> denied, <code>11</code> custom option, <code>124</code> fail-closed timeout, <code>130</code> canceled).</li>
         </ul>
       </section>
 
       <section>
-        <h2>Why I built it</h2>
+        <h2>Why I rebuilt it</h2>
         <p>
-          An alert is only useful if you can tell what happened and whether anyone received it. Ding connects the observation, the decision, the event, and the delivery attempt. It keeps watching after you close the terminal, and it gives both people and coding agents a way to inspect the same evidence.
+          Autonomous coding agents and CI pipelines run fine on their own until they hit a deploy, a schema migration, or an ambiguous fork. Desktop alerts don’t help when you’re away from your laptop or gating a headless GitHub Action. The earlier Go version tried to be a persistent local watch daemon; 0.16.0 strips Ding back to one focused primitive with zero background processes to babysit.
         </p>
         <div class="callout">
-          <strong>One watch, four connected stages:</strong> observe → evaluate → record → deliver. The daemon does the checking; it does not call a model on each observation.
+          <strong>One verifiable chain:</strong> Request → Scrub → Decide → Resume. Each pending gate runs in its own Cloudflare SQLite Durable Object with an exact alarm—if nobody taps before the deadline, it fails closed to <code>timed_out</code> and exits <code>124</code>.
         </div>
       </section>
 
       <section>
         <h2>Links</h2>
         <ul class="features">
-          <li><strong><a href="https://ding.ing/">ding.ing</a></strong> — product overview and runnable examples.</li>
-          <li><strong><a href="https://docs.ding.ing/">docs.ding.ing</a></strong> — setup, watch guides, reference, and operations.</li>
-          <li><strong><a href="https://docs.ding.ing/integrations/">Agent integrations</a></strong> — the local MCP adapter and the qualification status of ChatGPT and Claude packages.</li>
-          <li><strong><a href="https://github.com/ding-labs/ding">github.com/ding-labs/ding</a></strong> — Apache-2.0 source, issues, and releases.</li>
-          <li><strong><a href="https://docs.ding.ing/legacy/">Legacy migration guide</a></strong> — for users of the old <code>ding run</code> and <code>ding serve</code> runtime.</li>
+          <li><strong><a href="https://ding.ing/">ding.ing</a></strong> — interactive terminal-to-pocket demo, setup snippets, and exit-code contract.</li>
+          <li><strong><a href="https://www.npmjs.com/package/ding-ing">npmjs.com/package/ding-ing</a></strong> — self-contained CLI and stdio MCP server (<code>npx ding-ing init</code>).</li>
+          <li><strong><a href="https://github.com/ding-labs/ding">github.com/ding-labs/ding</a></strong> — Apache-2.0 source, Cloudflare Worker runtime, composite GitHub Action, and releases.</li>
         </ul>
+        <div class="actions">
+          <a class="button" href="https://ding.ing/">Visit ding.ing</a>
+          <a class="text-link" href="https://github.com/ding-labs/ding">View source <span aria-hidden="true">→</span></a>
+        </div>
       </section>
 
     </main>
