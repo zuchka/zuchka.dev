@@ -43,34 +43,33 @@
 
       <section>
         <h2>Watch a project</h2>
-        <p>Open a terminal in your project directory. If you already have Tell-Tail 0.7.0 installed, run <code>tell-tail .</code>.</p>
+        <p><a href="https://tell-tail.dev/docs/install/">Install Tell-Tail</a>, then run this from your project directory.</p>
         <div class="command-block">
           <div class="command-header">
-            <span id="install-label">Install and watch this project</span>
+            <span id="install-label">Watch this project</span>
             <button type="button" aria-describedby="install-label" aria-live="polite" hidden>Copy</button>
           </div>
-          <pre><code><span class="cmd">curl -fsSL</span> <span class="pipeline"><span>https://tell-tail.dev/install.sh</span> <span>| bash</span></span>
-<span class="cmd">~/.local/bin/tell-tail</span> <span>.</span></code></pre>
+          <pre><code><span class="cmd">tt</span> <span>.</span></code></pre>
         </div>
-        <p>Use the arrow keys and Space to select logs and coding agents. Press Enter to save. Review any Mac-wide changes and reload the client if prompted. The next time you run <code>tell-tail .</code>, Tell-Tail remembers your choices. Press <strong>s</strong> in live Watch to change them.</p>
-        <p>The <a href="https://tell-tail.dev/docs/install/">installer</a> supports Apple Silicon Macs running macOS 14 or later and x86_64 or ARM64 Linux. See <a href="https://tell-tail.dev/docs/watch/">which agents you can watch</a>.</p>
+        <p>If you used the shell installer and your terminal can’t find <code>tt</code>, run <code>~/.local/bin/tt .</code>.</p>
+        <p>Tell-Tail reads local Codex sessions as they update. There’s no Codex plugin or exporter to set up. To open the project in a browser, run <code>tt . --web --open</code>.</p>
+        <p>Coming from 0.7? See the <a href="https://tell-tail.dev/docs/migrating-from-0.7/">migration guide</a>.</p>
       </section>
 
       <section>
         <h2>Did the tests pass?</h2>
-        <p>In this example, Codex made eight tool calls. One failed. I select Codex and press Enter. The host completed the call, but the test process exited with code <strong>1</strong>.</p>
+        <p>In this 0.7 example, Codex made eight tool calls. One failed. The host completed the call, but the test process exited with code <strong>1</strong>.</p>
         <figure class="terminal-example">
           <img src="/projects/tell-tail-inspect.png" width="906" height="600" loading="lazy" alt="Inspect shows Host Completed and Process exit 1 for the same Codex call." />
           <figcaption>Tell-Tail 0.7.0 in a 48 × 14 terminal with synthetic data.</figcaption>
         </figure>
-        <p>While I’m reading, my API and worker logs keep coming in. Esc takes me back to the same minute. Space catches me up. Seeing the <a href="https://tell-tail.dev/docs/commands/">command itself</a> requires a separate opt-in.</p>
-        <p>You can <a href="https://tell-tail.dev/docs/watch/#practice-with-a-browser-demo">try the agent demo</a> with synthetic data.</p>
+        <p>Try the <a href="https://tell-tail.dev/">browser demo</a> without installing, or run <code>tt demo --web --open</code> to try it locally. In the browser demo’s synthetic <code>checkout_timeout</code> example, the host completed the call, but the test process exited with code <strong>101</strong>.</p>
       </section>
 
       <section>
         <h2>Follow one file</h2>
-        <p>Run <code>tell-tail app.log</code> with your own filename to watch new lines. To open the same file in a browser, use <code>tell-tail app.log --open</code>. A file or pipe works offline.</p>
-        <p>I wrote Tell-Tail in Rust. The Apple Silicon binary is 9.6 MB, including the browser UI. On an Apple M3, the terminal monitor handled a median of 21 million 200-byte text logs per second and 8.9 million mixed records per second. <a href="https://tell-tail.dev/docs/benchmarks/">See the benchmarks</a>.</p>
+        <p>Run <code>tt ./app.log</code> with your own filename to watch new lines. A file or pipe works offline.</p>
+        <p>I wrote Tell-Tail in Rust. See the <a href="https://github.com/zuchka/tell-tail/blob/v0.8.0/docs/guides/benchmarks.md">0.8.0 benchmarks</a> for binary size, memory use, and log throughput.</p>
         <div class="actions">
           <a class="button" href="https://tell-tail.dev/">Visit Tell-Tail</a>
           <a class="text-link" href="https://github.com/zuchka/tell-tail">View source <span aria-hidden="true">→</span></a>
